@@ -13,8 +13,9 @@ class CommandeControllerV1
         Flight::json($liste);
     }
 
-    public static function lire(int $id): void
+    public static function lire(string $id): void
     {
+        $id = (int) $id;
         // TODO : trouver la commande, répondre 200 avec l'objet
         //        ou 404 si elle n'existe pas (voir partie 3)
         $commande = null;
