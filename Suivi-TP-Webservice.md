@@ -13,10 +13,10 @@
 
 | Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
 |--------|----------|--------|-------------------|---------------------|
-| 0 | Préparation | À faire | | |
-| 1 | Isoler le modèle | À faire | | |
-| 2 | Première route API v1 | À faire | | |
-| 3 | Codes HTTP et erreurs JSON | À faire | | |
+| 0 | Préparation | Fait | 10 min | 9d7c2c6 |
+| 1 | Isoler le modèle | Fait | 5 min | 6a04bc4 |
+| 2 | Première route API v1 | Fait | 15 min | 43e9a78 |
+| 3 | Codes HTTP et erreurs JSON | Fait | 15 min | 45edfb3 |
 | 4 | POST, PUT, DELETE | À faire | | |
 | 5 | Validation et format d'erreur v1 | À faire | | |
 | 6 | Pourquoi versionner (exercice) | À faire | | |
@@ -35,12 +35,56 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 ```
 (commande + réponse)
+curl -i http://localhost:8000/api/v1/commandes
+HTTP/1.1 200 OK
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 08:58:02 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: tracy-session=1f126b8a3a; expires=Wed, 15 Dec 2027 14:58:02 GMT; Max-Age=31557600; path=/; HttpOnly; SameSite=Lax
+Set-Cookie: PHPSESSID=eaace8cdea0a5a29823fb60abb9db8ae; path=/; HttpOnly
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Type: application/json
+
+[{"id":1,"client":"Rakoto","montant":15000,"statut":"en_attente","date_cmd":"2026-12-15"}]
 ```
 
 ### Partie 3 — 404 JSON
 
 ```
 (commande + réponse)
+curl -i http://localhost:8000/api/v1/commandes/99999
+HTTP/1.1 404 Not Found
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 08:58:38 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: tracy-session=49b0389883; expires=Wed, 15 Dec 2027 14:58:38 GMT; Max-Age=31557600; path=/; HttpOnly; SameSite=Lax
+Set-Cookie: PHPSESSID=2c84d3bbcb7d1658cd6b629f1a383013; path=/; HttpOnly
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Type: application/json
+
+{"erreur":"Commande non trouv\u00e9e"}
+
+
+curl -i http://localhost:8000/api/v1/inconnu
+HTTP/1.1 404 Not Found
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 08:59:08 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: tracy-session=3a60d84aa6; expires=Wed, 15 Dec 2027 14:59:08 GMT; Max-Age=31557600; path=/; HttpOnly; SameSite=Lax
+Set-Cookie: PHPSESSID=60348fcd95d116ca32c36716ac114d55; path=/; HttpOnly
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Type: application/json
+
+{"erreur":"Route introuvable"}
 ```
 
 ### Partie 4 — POST / PUT / DELETE
