@@ -33,7 +33,7 @@ $router->group('', function (Router $router) use ($config) {
 }, [SecurityHeadersMiddleware::class]);
 
 if (DatabaseFactory::isEnabled($config)) {
-    require __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'Api' . DIRECTORY_SEPARATOR . 'routes.php';
+    require __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'api' . DIRECTORY_SEPARATOR . 'routes.php';
 }
 
 $app->map('notFound', function () use ($app): void {
